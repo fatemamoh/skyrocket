@@ -54,19 +54,20 @@ router.get('/sign-in', async (req, res) => {
 router.post('/sign-in', async (req, res) => {
   // try to find the user inthe db
   const { username, password } = req.body;
+  console.log(username)
   // make sure the user does not exist
   const userInDatabase = await User.findOne({ username });
-
+  console.log(userInDatabase)
   // if the user does not exist, redirect to sign up with msg
   if (!userInDatabase) {
-    res.send('Username or Password is invalid');
+    return res.send('Username or Password is invalid');
   }
   // i the user exists, lets compare the pw with the usr pw
 
   const isValidPassword = bcrypt.compareSync(password, userInDatabase.password);
   // if the pw doesnt match, throw an error
   if (!isValidPassword) {
-    res.send('Username or Password is invalid');
+    return res.send('Username or Password is invalid');
   }
 
   // else continue with the "login"
